@@ -40,3 +40,24 @@ console.log(Lista_n_p);
 //Valor inventario
 const inventario = productos.reduce((total, producto) => (total + (producto.stock * producto.precio)), 0);
 console.log("Este es el valor total del inventario" + inventario.toLocaleString());
+
+//9. Verificación de productos
+function verificarInventario() {
+    // some: ¿Hay AL MENOS UN producto agotado?
+    const pro_agotados = productos.some(producto => producto.stock === 0);
+    
+    // every: ¿TODOS tienen stock (mayor a 0)?
+    const pro_stock = productos.every(producto => producto.stock > 0);
+    
+    console.log("--- REPORTE DE INVENTARIO ---");
+    console.log(`¿Hay productos agotados?: ${pro_agotados ? "Sí" : "No"}`);
+    console.log(`¿El stock está completo?: ${pro_stock ? "Sí" : "No"}`);
+
+    const agotados = productos.filter(producto => producto.stock === 0);
+    if (agotados.length > 0) {
+        console.log(`Se encontraron ${agotados.length} productos agotados:`);
+        console.table(agotados);
+    };
+   //length ayuda a ver la cantidad de productos agotados
+};
+console.table(verificarInventario());
