@@ -4,8 +4,8 @@
 // 3 Mostrar productos agotados usando filter(). 
 // 4 Crear una lista de nombres y precios usando map(). 
 // 5 Calcular el valor total del inventario usando reduce(). 
-// 6 Calcular el total de ventas usando reduce(). 
-// 7 Ordenar productos por precio usando sort(). 
+// 6 Calcular el total de ventas usando reduce(). -
+// 7 Ordenar productos por precio usando sort(). -
 // 8 Buscar un producto específico por nombre usando find().
 // 9 Verificar si existen productos agotados con some() y si todos tienen stock con every().
 // 10Clasificar productos por rango de precio con switch.
@@ -21,3 +21,16 @@ const productos = [
 console.table(productos);
 
 
+//Calcular total de ventas
+const total_ventas = productos.reduce((total, producto) => total + producto.ventas, 0);
+console.log("Este es el total del ventas: " + total_ventas);
+
+//Ordenar Productos
+const orden_precios = [...productos].sort((a, b) => a.precio - b.precio);
+console.log("Tabla de los productos ordenados por precio, de Menor a Mayor: ")
+console.table(orden_precios)
+
+//Buscar nombre
+const prod_especifico = productos.find(producto => producto.nombre === "Tablet");
+console.log("Tabla sobre producto especifico: ")
+console.table(prod_especifico)
